@@ -164,3 +164,99 @@ Double-counted boundary roads (accuracy and consistency): The post-integration a
 Very small ZCTAs (accuracy of the density measure): Density divides road length by land area, so a tiny ZCTA with one highway produces extreme values that dominate rankings and inflate averages. ZCTAs with less than 1 km² of land were excluded from the density analysis, leaving 32,022. Using land rather than total area also keeps water from lowering the density of coastal ZCTAs. The trade-off is that some very small urban ZCTAs are not represented.
 
 ZCTAs without primary roads: Most ZCTAs contain no primary road. These zeros are real observations, not missing data, so they are kept. We report both the mean over all ZCTAs and the median among ZCTAs with a road, which separates how often a road is present from how dense the roads are where they exist.
+
+Findings
+The density analysis covers 32,022 ZCTAs with at least 1 km² of land: 22,629 single-county and 9,393 multi-county. Full tables are in outputs/tables/.
+Share of ZCTAs with a primary road and median road density, by county type and region
+Overall. Mean density was 0.231 km/km² for single-county ZCTAs and 0.075 km/km² for multi-county ZCTAs, about three times higher (summary_by_county_type.csv). A primary road was present in 36.1% of single-county and 31.2% of multi-county ZCTAs, a gap of only 4.9 percentage points, so 63.9% and 68.8% had none. Among ZCTAs with a road, the median density was 0.341 versus 0.134 km/km², about 2.5 times higher. The two groups therefore differ much more in how dense their primary roads are than in how often they have one.
+Regions. The raw gap appears in all four Census regions (summary_by_region.csv). The Northeast has the highest median density for both groups (0.466 vs. 0.226) and the largest absolute gap (0.240). In relative terms, the West shows the sharpest contrast (0.312 vs. 0.103, a ratio of 3.0), followed by the South (2.4), Midwest (2.2), and Northeast (2.1). Road presence varies most in the Midwest (33.5% vs. 25.7%) and barely differs in the South (35.8% vs. 35.4%).
+Accounting for size. Multi-county ZCTAs tend to be larger, and larger ZCTAs spread the same highway over more land. We fit road_density ~ multi + log2(land area) with robust standard errors (regression_overall.csv). Holding land area constant, the multi-county effect is −0.031 km/km² (p < 0.001), compared with the raw mean gap of 0.156, so size explains about 80% of the difference. Each doubling of land area lowers density by 0.067 km/km². By region (regression_by_region.csv), the effect is clearly negative only in the Midwest (−0.046, p < 0.001), not significant in the Northeast (−0.026, p = 0.09) or South (−0.003, p = 0.65), and slightly positive in the West (+0.020, p = 0.03).
+Single-county vs. multi-county ZCTAs
+The maps help explain this. Multi-county ZCTAs cluster in the Plains, Midwest, and South, where counties are small and rural ZCTAs easily straddle them; the West and Northeast are mostly single-county. Highways appear as dense corridors that converge on metropolitan hubs (density map). White areas have no ZCTA (largely unpopulated land); Alaska and Hawaii are analyzed but not mapped.
+Highest and lowest density (secondary question). The densest ZCTAs are small urban areas at highway junctions, led by 23651 (Virginia, 18.1 km/km²), 93067 (California, 11.9), and 10033 (New York, 11.0). The densest counties are New York County (3.14), Bronx County (2.48), and Arlington County, VA (1.91). The lowest densities among areas with a primary road are large rural ZCTAs and counties crossed by a single short stretch, such as Marlboro County, SC, and Champaign County, OH (rankings). 20,916 ZCTAs (65%) and 1,459 counties (46%) have no primary road.
+Answer to the primary question. ZCTAs that cross county lines have markedly lower primary road density, but this is mostly because they are larger and more rural. After accounting for size, crossing county lines has a small negative association overall, driven by the Midwest, and none or a slightly positive one elsewhere. These are descriptive associations, not causal effects, and the measure excludes secondary and local roads.
+Future work
+One of our biggest takeaways was how much work goes into preparing data before a research question can be answered. Because all three datasets came from the Census Bureau, we expected integration to be straightforward. Instead, we learned that geographic data behaves very differently from tabular data: the three datasets describe the same country but represent different features and share no identifier. We had to define what counts as an overlap, how to measure length and area, and how to handle boundaries that do not line up. Our post-integration check showed how easily such decisions can go wrong: a highway along a shared boundary was silently counted twice until we compared totals across datasets. This taught us that quality assessment must continue after integration, not just before it.
+Our regression showed that ZCTA size explains most of the difference between single- and multi-county ZCTAs, which suggests further explanatory work. Population density is the most promising factor: multi-county ZCTAs appear to be larger and more rural. Adding Census population data would let us classify ZCTAs as urban or rural and compare like with like, testing whether any county-line effect remains. Adding secondary and local roads from the TIGER/Line "all roads" files would move the measure from highway presence toward overall road access.
+We would also test how sensitive the results are to our own choices. The 1% overlap threshold, the 0.5 km road-fragment rule, and the 1 km² minimum land area are all reasonable but chosen by us. Rerunning the workflow with alternative values (for example, 0.5%, 2%, and 5% overlap) would show how many ZCTAs change category and whether the findings hold; because every parameter is set in scripts/config.py, this only requires editing one file. We would also measure road lengths geodesically, which would remove the projection distortion in Alaska and Hawaii.
+Our classification is also binary: a ZCTA is either single- or multi-county. A continuous measure, such as the share of a ZCTA's area in its largest county, would distinguish a ZCTA split evenly between two counties from one with a small piece across the line, and might reveal a gradient that the binary label hides. Another extension is time. The Census Bureau will draw new ZCTAs after the 2030 Census, and comparing 2020 and 2030 boundaries with the road network of each period would show whether highway construction and boundary changes are related. Because our workflow takes the data year only from the download links and file names, adapting it to another release would mainly require updating scripts/acquire.py and the checksums.
+To make the results easier to find and reuse, we would also archive the release with a persistent identifier such as a Zenodo DOI, and publish the integrated tables as an interactive map so that readers could look up their own ZCTA.
+Finally, we learned the value of reproducibility. When our original datasets disappeared from data.gov, we had to repeat weeks of work. We now keep exact copies of the input files on Box, verify them with SHA-256 checksums, pin package versions, and run the whole workflow with one command. Recording decisions as they are made, rather than at the end, would have saved time throughout.
+Challenges
+The biggest challenge was losing access to our original datasets midway through Week 11. We had already spent weeks reviewing them and working on cleaning and integration. We regrouped, found the 2024 versions of all three, checked that their attributes and structure were compatible, and repeated several steps. Although an unexpected setback, it resolved a concern from our proposal: the different release years of our datasets.
+The size of the data was another challenge. Covering the entire United States meant tens of thousands of detailed geographic features; the ZCTA file alone is over 500 MB compressed. Spatial operations took several minutes, and the files were too large for GitHub, so we stored them on Box. Getting direct download links from Box took some trial and error, because the university's Box does not show its direct-link option, so we built the links from each file's share code.
+We developed the analysis in a shared Google Colab notebook, but the course requires a workflow of separate single-purpose scripts. We refactored the notebook into eight scripts run by run_all.sh, with every step saving its outputs. Running it in a fresh environment revealed a dependency problem: an unpinned SciPy release had removed a function that statsmodels still used. Pinning SciPy fixed it and showed us why every package version must be declared.
+Setting up a working environment outside Colab was a challenge of its own. Some of us work on Windows, where the shell script needs Git Bash and the Python command is python rather than python3. We documented these differences in the Reproducing section so that graders and teammates can follow the same steps on any operating system.
+Interpreting our first summary statistics also took some thought. When we first compared single- and multi-county ZCTAs, the median road density was zero in every group, because most ZCTAs contain no primary road at all. Rather than treating the zeros as missing data or dropping them, we split the question in two: how often a ZCTA has a primary road, and how dense the roads are where they exist. This made the pattern visible and shaped how we report every result.
+Integration itself required careful decisions. With no shared key, we had to decide what counts as a multi-county ZCTA; counting every intersection would misclassify ZCTAs because of sliver overlaps, so we chose a 1% threshold. Our post-integration assessment then exposed a subtler problem, roads along shared boundaries counted twice, which we fixed by splitting their length among neighboring areas.
+Lastly, we had to communicate our findings carefully. We began wanting to understand transportation infrastructure, but primary roads alone cannot tell us how well-connected a community is, and the regression showed that the raw single- versus multi-county gap is mostly about size. We made sure our conclusions reflect what the data measures.
+Reproducing
+These steps regenerate all results from a fresh clone. The workflow runs on macOS, Linux, or Windows (using Git Bash) and requires Python 3.10–3.13, Git, and an internet connection (about 650 MB is downloaded). A full run takes roughly 10–20 minutes.
+Clone the repository and check out the release:
+git clone https://github.com/vaanathi-c/CLC.git
+cd CLC
+git checkout final-project
+Create and activate a virtual environment:
+python3 -m venv .venv
+source .venv/bin/activate        # Windows (Git Bash): source .venv/Scripts/activate
+Install the dependencies (pinned in requirements.txt; the full environment we used is recorded in requirements-freeze.txt):
+pip install -r requirements.txt
+Run the whole workflow:
+bash run_all.sh
+On Windows, where the command is usually python rather than python3, run export PYTHON=python first.
+No manual data download is needed: scripts/acquire.py downloads the ZCTA and county files from our Box folder into data/raw/, uses the roads file already in the repository, and stops with an error if any file's SHA-256 checksum does not match checksums.sha256.
+run_all.sh runs these steps in order:
+Step
+Script
+Output
+1
+acquire.py
+Verified source files in data/raw/
+2
+profile_data.py
+profile.csv
+3
+assess_quality.py
+quality_pre_integration.csv
+4
+clean.py
+Cleaned layers in data/processed/, cleaning_log.csv
+5
+integrate.py
+zcta_integrated.csv, county_integrated.csv, zcta_county_pairs.csv, integration_log.csv
+6
+assess_integration.py
+quality_post_integration.csv
+7
+analyze.py
+Summary, regression, and ranking tables in outputs/tables/
+8
+visualize.py
+Maps and charts in outputs/figures/
+
+All paths are relative, and analysis parameters (scope, thresholds, projection) are set in scripts/config.py. The run is complete when it prints Done. Results are in outputs/tables and outputs/figures. To confirm the results match ours, check that the cleaning step reports 33,642 ZCTAs, 17,273 road segments, and 3,144 counties; that integration reports 24,240 single-county and 9,402 multi-county ZCTAs; and that every check in quality_post_integration.csv shows Issue = no.
+Contributions
+All members: confirmed the research question, set up the project folder and documentation, proofread, and tested reproducibility, contributed to the writing and editing of the report. 
+Vaanathi Chonachalam: data acquisition and profiling (attributes, coordinate systems, file sizes, data years); maps and charts.
+Lana Olabintan: geometry validation and the geographic scope decision; maps and charts.
+Joanne Lee: ZCTA–county intersection and single/multi-county classification; report drafting.
+Bharathi Chonachalam: summary statistics, regression, and state and regional breakdowns; report drafting.
+References
+Data
+U.S. Census Bureau. (2024). TIGER/Line Shapefile, 2024, Nation, U.S., 2020 Census 5-Digit ZIP Code Tabulation Area (ZCTA5) [Data set]. https://catalog.data.gov/dataset/tiger-line-shapefile-2024-nation-u-s-2020-census-5-digit-zip-code-tabulation-area-zcta5. Download: https://www2.census.gov/geo/tiger/TIGER2024/ZCTA520/tl_2024_us_zcta520.zip
+U.S. Census Bureau. (2024). TIGER/Line Shapefile, 2024, Nation, U.S., Primary Roads [Data set]. https://catalog.data.gov/dataset/tiger-line-shapefile-2024-nation-u-s-primary-roads. Download: https://www2.census.gov/geo/tiger/TIGER2024/PRIMARYROADS/tl_2024_us_primaryroads.zip
+U.S. Census Bureau. (2024). TIGER/Line Shapefile, 2024, Nation, U.S., County and Equivalent Entities [Data set]. https://catalog.data.gov/dataset/tiger-line-shapefile-2024-nation-u-s-county-and-equivalent-entities. Download: https://www2.census.gov/geo/tiger/TIGER2024/COUNTY/tl_2024_us_county.zip
+U.S. Census Bureau. TIGER/Line Shapefiles. https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+U.S. Census Bureau. Citing Census Bureau Data. https://www.census.gov/about/policies/citation.html
+Software
+Python Software Foundation. Python (version 3.11). https://www.python.org
+Van den Bossche, J., Jordahl, K., et al. GeoPandas (version 1.0.1). https://geopandas.org
+McKinney, W. (2010). Data structures for statistical computing in Python. Proceedings of the 9th Python in Science Conference, 56–61. https://doi.org/10.25080/Majora-92bf1922-00a (pandas version 2.2.3)
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. Nature, 585, 357–362. https://doi.org/10.1038/s41586-020-2649-2 (version 2.1.3)
+Gillies, S., et al. Shapely (version 2.0.6). https://shapely.readthedocs.io
+pyogrio (version 0.10.0). https://pyogrio.readthedocs.io
+Snow, A. D., et al. pyproj (version 3.7.0). https://pyproj4.github.io/pyproj
+Apache Software Foundation. Apache Arrow / PyArrow (version 18.1.0). https://arrow.apache.org
+Seabold, S., & Perktold, J. (2010). statsmodels: Econometric and statistical modeling with Python. Proceedings of the 9th Python in Science Conference, 92–96. https://doi.org/10.25080/Majora-92bf1922-011 (version 0.14.4)
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. Nature Methods, 17, 261–272. https://doi.org/10.1038/s41592-019-0686-2 (version 1.15.3)
+Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science & Engineering, 9(3), 90–95. https://doi.org/10.1109/MCSE.2007.55 (version 3.9.3)
