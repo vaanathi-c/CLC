@@ -1,0 +1,14 @@
+Dataset,Operation,Quality issue addressed,Affected
+ZCTA,Drop empty geometries,Accuracy: empty geometries,0 rows
+ZCTA,Repair invalid geometries (make_valid),Accuracy: invalid geometries,0 rows
+Roads,Drop empty geometries,Accuracy: empty geometries,0 rows
+Roads,Repair invalid geometries (make_valid),Accuracy: invalid geometries,0 rows
+Counties,Drop empty geometries,Accuracy: empty geometries,0 rows
+Counties,Repair invalid geometries (make_valid),Accuracy: invalid geometries,0 rows
+ZCTA,Convert interior-point coordinates to numbers,Consistency: coordinates stored as text,"33,791 rows"
+Counties,Convert interior-point coordinates to numbers,Consistency: coordinates stored as text,"3,235 rows"
+Counties,Drop metro-area code columns (not used in analysis),Completeness: columns mostly missing,"CSAFP, CBSAFP, METDIVFP"
+ZCTA,Assign state from county containing interior point; drop ZCTAs with none,Completeness: ZCTA layer has no state code,0 rows dropped
+ZCTA,Drop ZCTAs outside scope (50_states_dc),Scope: territories outside study area,149 rows dropped
+Counties,Drop counties outside scope (50_states_dc),Scope: territories outside study area,91 rows dropped
+Roads,Drop segments touching no in-scope county,Scope: territories outside study area,249 rows dropped

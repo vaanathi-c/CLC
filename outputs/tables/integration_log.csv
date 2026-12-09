@@ -1,0 +1,4 @@
+Join,Operation,Quality issue addressed,Affected
+ZCTA ↔ county (area overlap),Ignore overlaps below 1% of ZCTA area,Accuracy: boundary slivers,"1,438 pairs"
+Roads ↔ ZCTA (line in polygon),Treat < 0.5 km of road as no road,Accuracy: edge fragments,252 ZCTAs
+Roads ↔ county (line in polygon),Treat < 0.5 km of road as no road,Accuracy: edge fragments,3 counties

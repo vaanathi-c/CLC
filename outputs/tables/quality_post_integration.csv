@@ -1,0 +1,12 @@
+Dimension,Join,Check,Result,Issue
+Accuracy,ZCTA ↔ county,Overlap shares between 0 and 1,"100.0% of 46,937 pairs",no
+Accuracy,ZCTA ↔ county,ZCTA area fully matched to counties (shares sum to 0.99–1.01),"100.00% of 33,642 ZCTAs",no
+Accuracy,ZCTA ↔ county,Sliver overlaps below 1% excluded,"1,438 of 46,937 pairs",no
+Accuracy,Roads ↔ ZCTA,Edge fragments below 0.5 km treated as no road,252 ZCTAs,no
+Completeness,ZCTA ↔ county,ZCTAs assigned to at least one county,"33,642 of 33,642",no
+Completeness,ZCTA ↔ state,ZCTAs with a state and region,"33,642 of 33,642",no
+Completeness,Roads ↔ ZCTA,Primary road km lying inside some ZCTA,"305,638 of 311,005 km (98.3%)",no
+Consistency,ZCTA ↔ state,Interior-point state matches state of largest-overlap county,"99.99% of 33,642 ZCTAs",no
+Consistency,ZCTA ↔ county,ZCTAs whose counties lie in more than one state,119 ZCTAs,no
+Consistency,Roads ↔ ZCTA/county,Road km inside ZCTAs does not exceed road km inside counties,True,no
+Timeliness,ZCTA ↔ county,2020 ZCTAs not fully covered by 2024 county boundaries,0 ZCTAs,no

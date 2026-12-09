@@ -1,0 +1,97 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@type": "dcat:Dataset",
+  "dct:title": "How Does Road Density Vary Across ZIP Codes in the United States?",
+  "dct:description": "A reproducible data curation project that integrates three 2024 U.S. Census Bureau TIGER/Line datasets (2020 Census ZIP Code Tabulation Areas, Counties and Equivalent Entities, and Primary Roads) to measure primary road density (km of primary road per km² of land) for each ZCTA in the 50 states and DC, classify each ZCTA as lying within one county or crossing county lines, and compare road density between the two groups by state and Census region. Outputs include integrated tables, pre- and post-integration data quality assessments, cleaning and integration logs, summary statistics, regression results, rankings and maps.",
+  "dct:identifier": "https://github.com/vaanathi-c/CLC",
+  "dcat:keyword": [
+    "road density",
+    "primary roads",
+    "ZIP Code Tabulation Areas",
+    "ZCTA",
+    "counties",
+    "TIGER/Line",
+    "U.S. Census Bureau",
+    "spatial data integration",
+    "data curation",
+    "GIS"
+  ],
+  "dct:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dcat:contactPoint": {
+    "@type": "vcard:Kind",
+    "vcard:fn": "Bharathi Chonachalam",
+    "vcard:hasEmail": "mailto:bc46@illinois.edu"
+  },
+  "dct:creator": [
+    { "@type": "foaf:Person", "foaf:name": "Bharathi Chonachalam" },
+    { "@type": "foaf:Person", "foaf:name": "Vaanathi Chonachalam" },
+    { "@type": "foaf:Person", "foaf:name": "Joanne Lee" },
+    { "@type": "foaf:Person", "foaf:name": "Lana Olabintan" }
+  ],
+  "dct:issued": { "@value": "2026-12-07", "@type": "xsd:date" },
+  "dct:language": "en",
+  "dct:spatial": "United States (50 states and the District of Columbia)",
+  "dct:temporal": {
+    "@type": "dct:PeriodOfTime",
+    "dcat:startDate": { "@value": "2020-01-01", "@type": "xsd:date" },
+    "dcat:endDate": { "@value": "2024-12-31", "@type": "xsd:date" }
+  },
+  "dct:source": [
+    {
+      "dct:title": "TIGER/Line Shapefile, 2024, Nation, U.S., 2020 Census 5-Digit ZIP Code Tabulation Area (ZCTA5)",
+      "dct:publisher": "U.S. Census Bureau",
+      "dcat:downloadURL": "https://www2.census.gov/geo/tiger/TIGER2024/ZCTA520/tl_2024_us_zcta520.zip"
+    },
+    {
+      "dct:title": "TIGER/Line Shapefile, 2024, Nation, U.S., Primary Roads",
+      "dct:publisher": "U.S. Census Bureau",
+      "dcat:downloadURL": "https://www2.census.gov/geo/tiger/TIGER2024/PRIMARYROADS/tl_2024_us_primaryroads.zip"
+    },
+    {
+      "dct:title": "TIGER/Line Shapefile, 2024, Nation, U.S., County and Equivalent Entities",
+      "dct:publisher": "U.S. Census Bureau",
+      "dcat:downloadURL": "https://www2.census.gov/geo/tiger/TIGER2024/COUNTY/tl_2024_us_county.zip"
+    }
+  ],
+  "dcat:distribution": [
+    {
+      "@type": "dcat:Distribution",
+      "dct:title": "Input data (ZCTA and county shapefiles) on Box",
+      "dcat:accessURL": "https://uofi.box.com/s/ll0sg9bazw20kjkbpf6w032nov3h8nh5",
+      "dcat:mediaType": "application/zip"
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:title": "Integrated ZCTA table",
+      "dct:description": "One row per ZCTA with county classification and primary road density. See data_dictionary.md.",
+      "dcat:downloadURL": "data/processed/zcta_integrated.csv",
+      "dcat:mediaType": "text/csv"
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:title": "Integrated county table",
+      "dcat:downloadURL": "data/processed/county_integrated.csv",
+      "dcat:mediaType": "text/csv"
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:title": "ZCTA–county overlap pairs",
+      "dcat:downloadURL": "data/processed/zcta_county_pairs.csv",
+      "dcat:mediaType": "text/csv"
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:title": "Analysis tables and figures",
+      "dcat:accessURL": "outputs/",
+      "dcat:mediaType": "text/csv"
+    }
+  ]
+}

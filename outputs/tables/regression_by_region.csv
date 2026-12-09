@@ -1,0 +1,5 @@
+Region,n,Multi-county effect,p-value,R²
+Midwest,9670,-0.0455,0.0,0.087
+Northeast,5657,-0.0262,0.0885,0.067
+South,11075,-0.0032,0.6458,0.075
+West,5620,0.0198,0.0261,0.143

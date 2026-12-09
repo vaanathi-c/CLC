@@ -1,0 +1,9 @@
+region,county_type,ZCTAs,% with a primary road,Mean density (all),Median density (if road)
+Midwest,multi-county,4033.0,25.7,0.051,0.132
+Midwest,single-county,5637.0,33.5,0.19,0.288
+Northeast,multi-county,775.0,37.2,0.133,0.226
+Northeast,single-county,4882.0,38.5,0.305,0.466
+South,multi-county,3736.0,35.4,0.089,0.127
+South,single-county,7339.0,35.8,0.213,0.299
+West,multi-county,849.0,33.2,0.075,0.103
+West,single-county,4771.0,37.4,0.234,0.312

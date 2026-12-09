@@ -1,0 +1,9 @@
+data/raw/*
+!data/raw/tl_2024_us_primaryroads.zip
+data/processed/*.parquet
+*.part
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store

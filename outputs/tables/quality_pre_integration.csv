@@ -1,0 +1,26 @@
+Dimension,Dataset,Check,Result,Issue
+Accuracy,ZCTA,Invalid geometries,0,no
+Accuracy,ZCTA,Empty geometries,0,no
+Completeness,ZCTA,Columns with missing values,none,no
+Completeness,ZCTA,Rows vs. count in metadata,"33,791 of 33,791",no
+Timeliness,ZCTA,Data vintage,2020 Census boundaries (2024 release),yes
+Consistency,ZCTA,CRS matches other layers,EPSG:4269,no
+Consistency,ZCTA,Duplicate IDs (ZCTA5CE20),0,no
+Consistency,ZCTA,Interior-point coordinates stored as text,"INTPTLAT20, INTPTLON20",yes
+Consistency,ZCTA,ZCTA5CE20 codes are 5-character text (leading zeros kept),True,no
+Accuracy,Roads,Invalid geometries,0,no
+Accuracy,Roads,Empty geometries,0,no
+Completeness,Roads,Columns with missing values,none,no
+Timeliness,Roads,Data vintage,2024 release,no
+Consistency,Roads,CRS matches other layers,EPSG:4269,no
+Consistency,Roads,Duplicate IDs (LINEARID),0,no
+Accuracy,Counties,Invalid geometries,0,no
+Accuracy,Counties,Empty geometries,0,no
+Completeness,Counties,Columns with missing values,"CSAFP (1,894), CBSAFP (1,320), METDIVFP (3,096)",yes
+Completeness,Counties,Rows vs. count in metadata,"3,235 of 3,235",no
+Timeliness,Counties,Data vintage,"Boundaries as of Jan 1, 2024 (2024 release)",no
+Consistency,Counties,CRS matches other layers,EPSG:4269,no
+Consistency,Counties,Duplicate IDs (GEOID),0,no
+Consistency,Counties,Interior-point coordinates stored as text,"INTPTLAT, INTPTLON",yes
+Consistency,Counties,GEOID codes are 5-character text (leading zeros kept),True,no
+Accuracy,All,Boundary precision (per Census metadata),Coordinates are less precise than their 6 decimals suggest; layers may not align exactly,yes
